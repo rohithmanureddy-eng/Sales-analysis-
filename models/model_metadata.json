@@ -1,0 +1,191 @@
+{
+  "champion_model": "Hybrid Ensemble (ElasticNet+Ridge+Huber+ET) + Historical Trend Decomposition",
+  "trained_at": "2026-12-19 11:04:01",
+  "feature_count": 6,
+  "training_samples": 27,
+  "test_samples": 9,
+  "metrics": {
+    "r2": 0.6685,
+    "mae": 12925.36,
+    "rmse": 14370.2,
+    "mape": 20.68,
+    "cv_r2": 0.6321,
+    "cv_mae": 11965.25
+  },
+  "uncertainty": {
+    "relative_residual_std": 0.2119,
+    "residual_std_usd": 14363.46,
+    "method": "Empirical out-of-sample residual std with horizon scaling"
+  },
+  "growth_profile": {
+    "sales_cagr_pct": 14.83,
+    "orders_cagr_pct": 20.3,
+    "qty_cagr_pct": 18.06
+  },
+  "share_profiles": {
+    "category": {
+      "Furniture": {
+        "share": 0.3055,
+        "margin_pct": 2.49
+      },
+      "Office Supplies": {
+        "share": 0.3266,
+        "margin_pct": 17.04
+      },
+      "Technology": {
+        "share": 0.368,
+        "margin_pct": 17.4
+      }
+    },
+    "region": {
+      "Central": {
+        "share": 0.2077,
+        "margin_pct": 7.92
+      },
+      "East": {
+        "share": 0.2926,
+        "margin_pct": 13.48
+      },
+      "South": {
+        "share": 0.1688,
+        "margin_pct": 11.93
+      },
+      "West": {
+        "share": 0.331,
+        "margin_pct": 14.94
+      }
+    },
+    "segment": {
+      "Consumer": {
+        "share": 0.4738,
+        "margin_pct": 11.55
+      },
+      "Corporate": {
+        "share": 0.3209,
+        "margin_pct": 13.03
+      },
+      "Home Office": {
+        "share": 0.2053,
+        "margin_pct": 14.03
+      }
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "Sales_Lag12",
+      "importance": 46.98
+    },
+    {
+      "feature": "Is_NovDec",
+      "importance": 37.08
+    },
+    {
+      "feature": "Month_Number",
+      "importance": 6.88
+    },
+    {
+      "feature": "Sales_Roll3",
+      "importance": 4.21
+    },
+    {
+      "feature": "Month_Sin",
+      "importance": 2.62
+    },
+    {
+      "feature": "Month_Cos",
+      "importance": 2.23
+    }
+  ],
+  "all_models": [
+    {
+      "Model": "Hybrid Ensemble (ElasticNet+Ridge+Huber+ET)",
+      "MAE": 12925.36,
+      "RMSE": 14370.2,
+      "MAPE": 20.68,
+      "R2 Score": 0.6685,
+      "CV R2 Mean": 0.6321,
+      "CV MAE Mean": 11965.25,
+      "Combined Score": 0.6503
+    },
+    {
+      "Model": "ElasticNet Regression",
+      "MAE": 13316.2,
+      "RMSE": 14760.15,
+      "MAPE": 21.47,
+      "R2 Score": 0.6502,
+      "CV R2 Mean": 0.6359,
+      "CV MAE Mean": 11860.4,
+      "Combined Score": 0.6431
+    },
+    {
+      "Model": "Ridge Regression",
+      "MAE": 13617.88,
+      "RMSE": 14947.26,
+      "MAPE": 22.71,
+      "R2 Score": 0.6413,
+      "CV R2 Mean": 0.6215,
+      "CV MAE Mean": 12010.1,
+      "Combined Score": 0.6314
+    },
+    {
+      "Model": "Huber Regressor",
+      "MAE": 13605.25,
+      "RMSE": 15393.7,
+      "MAPE": 24.0,
+      "R2 Score": 0.6196,
+      "CV R2 Mean": 0.637,
+      "CV MAE Mean": 12071.96,
+      "Combined Score": 0.6283
+    },
+    {
+      "Model": "Linear Regression",
+      "MAE": 14044.9,
+      "RMSE": 15607.79,
+      "MAPE": 24.68,
+      "R2 Score": 0.6089,
+      "CV R2 Mean": 0.5927,
+      "CV MAE Mean": 12549.1,
+      "Combined Score": 0.6008
+    },
+    {
+      "Model": "Extra Trees Regressor",
+      "MAE": 13480.72,
+      "RMSE": 15563.53,
+      "MAPE": 18.87,
+      "R2 Score": 0.6111,
+      "CV R2 Mean": 0.4808,
+      "CV MAE Mean": 13351.33,
+      "Combined Score": 0.546
+    },
+    {
+      "Model": "Gradient Boosting Regressor",
+      "MAE": 15202.6,
+      "RMSE": 16621.86,
+      "MAPE": 24.86,
+      "R2 Score": 0.5565,
+      "CV R2 Mean": 0.4714,
+      "CV MAE Mean": 13598.06,
+      "Combined Score": 0.5139
+    },
+    {
+      "Model": "Random Forest Regressor",
+      "MAE": 12434.69,
+      "RMSE": 15270.58,
+      "MAPE": 18.19,
+      "R2 Score": 0.6256,
+      "CV R2 Mean": 0.3473,
+      "CV MAE Mean": 14453.18,
+      "Combined Score": 0.4865
+    },
+    {
+      "Model": "AdaBoost Regressor",
+      "MAE": 12955.85,
+      "RMSE": 14428.9,
+      "MAPE": 19.68,
+      "R2 Score": 0.6658,
+      "CV R2 Mean": 0.2267,
+      "CV MAE Mean": 14556.83,
+      "Combined Score": 0.4462
+    }
+  ]
+}

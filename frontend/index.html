@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Intelligence & AI Forecasting Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+    }
+    .tab-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-slate-900 text-white sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Brand / Title -->
+        <div class="flex items-center space-x-3">
+          <div class="bg-gradient-to-tr from-blue-600 to-indigo-500 text-white p-2.5 rounded-xl shadow-lg">
+            <i class="fa-solid fa-chart-line text-lg"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-black text-base sm:text-lg tracking-tight">Sales Intelligence Platform</span>
+              <span class="hidden md:inline-block px-2 py-0.5 rounded text-[10px] font-extrabold bg-blue-500/20 text-blue-300 border border-blue-500/30 uppercase">v3.0 Enterprise</span>
+            </div>
+            <span class="text-[11px] text-slate-400 block -mt-0.5">Historical Analysis & Multi-Metric AI Forecasting</span>
+          </div>
+        </div>
+
+        <!-- Champion Model & Quick Actions -->
+        <div class="flex items-center space-x-2 sm:space-x-3">
+          
+          <!-- Active Champion Badge -->
+          <div id="champion-badge" class="hidden lg:flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-950/90 text-emerald-300 border border-emerald-700/60 shadow-sm">
+            <i class="fa-solid fa-crown text-amber-400 mr-2 text-xs"></i>
+            <span id="champion-model-name">Champion: Ensemble Voting Regressor</span>
+          </div>
+
+          <!-- Dataset Download Dropdown -->
+          <div class="relative group">
+            <button class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2 rounded-lg font-semibold transition flex items-center gap-1.5 border border-slate-700 shadow-sm">
+              <i class="fa-solid fa-download text-blue-400"></i>
+              <span class="hidden sm:inline">Export Datasets</span>
+              <i class="fa-solid fa-chevron-down text-[10px] ml-0.5"></i>
+            </button>
+            <div class="absolute right-0 mt-1 w-60 bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 py-1.5 hidden group-hover:block z-50 text-xs">
+              <a href="/api/download/daily-sales" class="flex items-center gap-2.5 px-3.5 py-2.5 hover:bg-blue-50 text-slate-700 font-medium">
+                <i class="fa-solid fa-calendar-day text-blue-600 text-sm"></i>
+                <div>
+                  <span class="font-bold block">Daily Sales (2014–2017)</span>
+                  <span class="text-[10px] text-slate-400">1,237 individual selling days</span>
+                </div>
+              </a>
+              <a href="/api/download/future-forecast" class="flex items-center gap-2.5 px-3.5 py-2.5 hover:bg-blue-50 text-slate-700 font-medium border-t border-slate-100">
+                <i class="fa-solid fa-wand-magic-sparkles text-emerald-600 text-sm"></i>
+                <div>
+                  <span class="font-bold block">Future Projections (2018–2027)</span>
+                  <span class="text-[10px] text-slate-400">Multi-metric monthly forecast</span>
+                </div>
+              </a>
+              <a href="/api/download/extended-timeline" class="flex items-center gap-2.5 px-3.5 py-2.5 hover:bg-blue-50 text-slate-700 font-medium border-t border-slate-100">
+                <i class="fa-solid fa-timeline text-indigo-600 text-sm"></i>
+                <div>
+                  <span class="font-bold block">Full Timeline (2014–2027)</span>
+                  <span class="text-[10px] text-slate-400">14-year clean dataset (168 rows)</span>
+                </div>
+              </a>
+              <a href="/api/download/customer-rfm" class="flex items-center gap-2.5 px-3.5 py-2.5 hover:bg-blue-50 text-slate-700 font-medium border-t border-slate-100">
+                <i class="fa-solid fa-users text-purple-600 text-sm"></i>
+                <div>
+                  <span class="font-bold block">Customer RFM Segments</span>
+                  <span class="text-[10px] text-slate-400">Full customer scoring CSV</span>
+                </div>
+              </a>
+              <a href="/api/download/model-evaluation" class="flex items-center gap-2.5 px-3.5 py-2.5 hover:bg-blue-50 text-slate-700 font-medium border-t border-slate-100">
+                <i class="fa-solid fa-ranking-star text-amber-600 text-sm"></i>
+                <div>
+                  <span class="font-bold block">Model Benchmark Report</span>
+                  <span class="text-[10px] text-slate-400">9-model CV & holdout metrics</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- API Docs -->
+          <a href="/docs" target="_blank" class="hidden sm:flex text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white px-3 py-2 rounded-lg font-medium transition items-center gap-1.5 border border-slate-700">
+            <i class="fa-solid fa-code text-slate-400"></i>
+            <span>API Docs</span>
+          </a>
+
+          <!-- Retrain Button -->
+          <button id="retrain-btn" onclick="triggerRetrain()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs px-3.5 py-2 rounded-lg font-bold transition flex items-center gap-1.5 shadow-md">
+            <i class="fa-solid fa-rotate" id="retrain-icon"></i>
+            <span class="hidden sm:inline">Train Pipeline</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- NAVIGATION TABS -->
+      <div class="flex items-center space-x-1 sm:space-x-2 py-2 overflow-x-auto border-t border-slate-800 text-xs font-semibold scrollbar-none">
+        <button onclick="switchTab('tab-daily')" id="btn-tab-daily" class="tab-btn active px-3.5 py-1.5 rounded-lg transition flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-calendar-days text-sm"></i>
+          <span>Daily Sales Explorer</span>
+          <span class="px-1.5 py-0.2 text-[9px] font-black bg-amber-400 text-slate-900 rounded-full uppercase">1,237 Days</span>
+        </button>
+
+        <button onclick="switchTab('tab-search')" id="btn-tab-search" class="tab-btn px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-wand-magic-sparkles text-sm text-blue-400"></i>
+          <span>AI Forecast Search (2018–2027)</span>
+        </button>
+
+        <button onclick="switchTab('tab-overview')" id="btn-tab-overview" class="tab-btn px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-gauge-high text-sm"></i>
+          <span>Executive KPIs & Charts</span>
+        </button>
+
+        <button onclick="switchTab('tab-models')" id="btn-tab-models" class="tab-btn px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-trophy text-sm text-amber-400"></i>
+          <span>Model Benchmark</span>
+        </button>
+
+        <button onclick="switchTab('tab-deep')" id="btn-tab-deep" class="tab-btn px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-layer-group text-sm text-indigo-400"></i>
+          <span>Deep Analytics</span>
+        </button>
+
+        <button onclick="switchTab('tab-rfm')" id="btn-tab-rfm" class="tab-btn px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-users-viewfinder text-sm text-purple-400"></i>
+          <span>Customer RFM</span>
+        </button>
+
+        <button onclick="switchTab('tab-sim')" id="btn-tab-sim" class="tab-btn px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-sliders text-sm text-emerald-400"></i>
+          <span>What-If Simulator</span>
+        </button>
+
+        <button onclick="switchTab('tab-insights')" id="btn-tab-insights" class="tab-btn px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-bolt text-sm text-rose-400"></i>
+          <span>Insights & Anomalies</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1 w-full">
+
+    <!-- ALERT BANNER -->
+    <div id="toast" class="hidden rounded-xl p-4 text-xs sm:text-sm font-semibold transition duration-300 shadow-md"></div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 1: DAILY SALES EXPLORER (USER CORE REQUEST)                  -->
+    <!-- ================================================================= -->
+    <div id="view-daily" class="space-y-6">
+
+      <!-- Header & Filters Bar -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="p-2 bg-blue-100 text-blue-700 rounded-lg text-base">
+                <i class="fa-solid fa-calendar-check"></i>
+              </span>
+              <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Daily Sales Intelligence Suite</h2>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Granular day-by-day commercial performance, weekly demand cycles, and peak volume records.</p>
+          </div>
+
+          <!-- Dynamic Filter Controls -->
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <!-- Year Selector -->
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
+              <span class="text-slate-500 font-bold px-1.5">Year:</span>
+              <select id="daily-filter-year" onchange="applyDailyFilters()" class="bg-white rounded-md py-1 px-2 font-semibold text-slate-800 shadow-xs focus:outline-none">
+                <option value="">All (2014–2017)</option>
+                <option value="2014">2014</option>
+                <option value="2015">2015</option>
+                <option value="2016">2016</option>
+                <option value="2017">2017</option>
+              </select>
+            </div>
+
+            <!-- Month Selector -->
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
+              <span class="text-slate-500 font-bold px-1.5">Month:</span>
+              <select id="daily-filter-month" onchange="applyDailyFilters()" class="bg-white rounded-md py-1 px-2 font-semibold text-slate-800 shadow-xs focus:outline-none">
+                <option value="">All Months</option>
+                <option value="1">Jan</option>
+                <option value="2">Feb</option>
+                <option value="3">Mar</option>
+                <option value="4">Apr</option>
+                <option value="5">May</option>
+                <option value="6">Jun</option>
+                <option value="7">Jul</option>
+                <option value="8">Aug</option>
+                <option value="9">Sep</option>
+                <option value="10">Oct</option>
+                <option value="11">Nov (Peak)</option>
+                <option value="12">Dec (Peak)</option>
+              </select>
+            </div>
+
+            <a href="/api/download/daily-sales" class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-1.5 px-3 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+              <i class="fa-solid fa-file-csv text-emerald-400"></i>
+              <span>Download Daily CSV</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Preset Pills -->
+        <div class="flex flex-wrap items-center gap-2 pt-3 text-xs">
+          <span class="text-slate-400 font-semibold">Quick View Presets:</span>
+          <button onclick="setDailyPreset('all')" class="px-2.5 py-1 bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-700 rounded-md font-semibold transition">Full 1,237 Days</button>
+          <button onclick="setDailyPreset('2017')" class="px-2.5 py-1 bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-700 rounded-md font-semibold transition">2017 Benchmark Year</button>
+          <button onclick="setDailyPreset('nov2017')" class="px-2.5 py-1 bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-700 rounded-md font-semibold transition">Nov 2017 (Holiday Peak)</button>
+          <button onclick="setDailyPreset('top10')" class="px-2.5 py-1 bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-700 rounded-md font-semibold transition">Top 10 Record Days</button>
+        </div>
+
+        <!-- Daily KPI Summary Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 mt-5">
+          <!-- Avg Daily Sales -->
+          <div class="bg-gradient-to-br from-blue-50 to-indigo-50/40 p-4 rounded-xl border border-blue-200/70">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 block mb-1">
+              <i class="fa-solid fa-dollar-sign mr-1"></i> Average Daily Sales
+            </span>
+            <div id="daily-kpi-avg-sales" class="text-xl sm:text-2xl font-black text-slate-900">$1,857.07</div>
+            <span class="text-[10px] text-slate-500 font-semibold block mt-0.5">Mean across active days</span>
+          </div>
+
+          <!-- Peak Daily Record -->
+          <div class="bg-gradient-to-br from-amber-50 to-orange-50/40 p-4 rounded-xl border border-amber-200/70">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 block mb-1">
+              <i class="fa-solid fa-trophy mr-1"></i> All-Time Peak Day
+            </span>
+            <div id="daily-kpi-peak-sales" class="text-xl sm:text-2xl font-black text-amber-900">$28,106.72</div>
+            <span id="daily-kpi-peak-date" class="text-[10px] text-amber-700 font-bold block mt-0.5">2014-03-18 (Tuesday)</span>
+          </div>
+
+          <!-- Avg Daily Orders -->
+          <div class="bg-gradient-to-br from-indigo-50 to-purple-50/40 p-4 rounded-xl border border-indigo-200/70">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 block mb-1">
+              <i class="fa-solid fa-cart-shopping mr-1"></i> Daily Order Pace
+            </span>
+            <div id="daily-kpi-avg-orders" class="text-xl sm:text-2xl font-black text-slate-900">4.0</div>
+            <span class="text-[10px] text-slate-500 font-semibold block mt-0.5">Orders per active day</span>
+          </div>
+
+          <!-- Daily Margin % -->
+          <div class="bg-gradient-to-br from-emerald-50 to-teal-50/40 p-4 rounded-xl border border-emerald-200/70">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block mb-1">
+              <i class="fa-solid fa-percent mr-1"></i> Blended Profit Margin
+            </span>
+            <div id="daily-kpi-margin" class="text-xl sm:text-2xl font-black text-emerald-600">12.47%</div>
+            <span id="daily-kpi-profit" class="text-[10px] text-emerald-800 font-semibold block mt-0.5">Net: $286,397</span>
+          </div>
+
+          <!-- Total Active Selling Days -->
+          <div class="bg-gradient-to-br from-slate-100 to-slate-200/60 p-4 rounded-xl border border-slate-300 col-span-2 sm:col-span-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 block mb-1">
+              <i class="fa-solid fa-calendar mr-1"></i> Active Selling Days
+            </span>
+            <div id="daily-kpi-days-count" class="text-xl sm:text-2xl font-black text-slate-900">1,237 Days</div>
+            <span class="text-[10px] text-slate-500 font-semibold block mt-0.5">Transactions recorded</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Section: Daily Trajectory + Day of Week -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Daily Sales Trajectory Timeline (Wide) -->
+        <div class="glass-card rounded-2xl p-6 lg:col-span-2 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2">
+            <div>
+              <h3 class="font-extrabold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-chart-area text-blue-600"></i>
+                <span>Chronological Daily Sales Trajectory</span>
+              </h3>
+              <p class="text-xs text-slate-500" id="daily-chart-subtitle">Displaying active selling days</p>
+            </div>
+            <span class="text-[11px] bg-blue-50 text-blue-700 font-bold px-2.5 py-1 rounded-full border border-blue-200">
+              Daily Volatility Curve
+            </span>
+          </div>
+          <div class="relative h-72 sm:h-80 mt-4">
+            <canvas id="dailySalesChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Day of Week Distribution -->
+        <div class="glass-card rounded-2xl p-6 shadow-sm">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+            <div>
+              <h3 class="font-extrabold text-base text-slate-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-chart-column text-indigo-600"></i>
+                <span>Sales by Day of Week</span>
+              </h3>
+              <p class="text-xs text-slate-500">Weekly customer purchase volume</p>
+            </div>
+            <span class="text-[10px] uppercase font-bold text-slate-400">Mon–Sun</span>
+          </div>
+          <div class="relative h-72 sm:h-80 mt-4 flex items-center justify-center">
+            <canvas id="dayOfWeekChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Searchable Daily Sales Data Table -->
+      <div class="glass-card rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div>
+            <h3 class="font-black text-lg text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-table-list text-blue-600"></i>
+              <span>Detailed Daily Sales Records</span>
+            </h3>
+            <p class="text-xs text-slate-500">Search by date, day of week, or filter results</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
+              <input 
+                type="text" 
+                id="daily-table-search" 
+                oninput="filterDailyTable()" 
+                placeholder="Search date (e.g. 2017-11-17, Friday)..." 
+                class="pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 w-60"
+              />
+            </div>
+            <span id="daily-table-count" class="text-xs font-bold text-slate-500 whitespace-nowrap">1,237 records</span>
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="overflow-x-auto max-h-96 rounded-xl border border-slate-200">
+          <table class="w-full text-left text-xs">
+            <thead class="sticky top-0 bg-slate-100 text-[11px] text-slate-600 font-bold uppercase shadow-xs">
+              <tr>
+                <th class="py-2.5 px-3">Date</th>
+                <th class="py-2.5 px-3">Day</th>
+                <th class="py-2.5 px-3 text-right">Revenue ($)</th>
+                <th class="py-2.5 px-3 text-right">Net Profit ($)</th>
+                <th class="py-2.5 px-3 text-right">Orders</th>
+                <th class="py-2.5 px-3 text-right">Units</th>
+                <th class="py-2.5 px-3 text-right">Margin %</th>
+                <th class="py-2.5 px-3 text-right">Avg Order Value</th>
+              </tr>
+            </thead>
+            <tbody id="daily-table-body" class="divide-y divide-slate-100">
+              <tr>
+                <td colspan="8" class="py-8 text-center text-slate-400 font-medium">Loading daily sales records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Future Daily Sales Run-Rate Estimator -->
+      <div class="glass-card rounded-2xl p-6 bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-blue-800/80 gap-3">
+          <div>
+            <span class="text-xs text-blue-300 font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-gauge-simple-high text-blue-400"></i> AI Future Daily Run-Rate Estimator
+            </span>
+            <h3 class="text-xl sm:text-2xl font-black text-white mt-1">Projected Daily Operating Targets (2018–2027)</h3>
+            <p class="text-xs text-blue-200">Calculates required daily sales run-rate derived from the compound annual growth model.</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <select id="runrate-year" onchange="calculateDailyRunRate()" class="bg-blue-900 text-white border border-blue-700 rounded-lg px-3 py-1.5 text-xs font-bold focus:outline-none">
+              <option value="2018">Year 2018</option>
+              <option value="2019">Year 2019</option>
+              <option value="2020">Year 2020</option>
+              <option value="2021">Year 2021</option>
+              <option value="2022">Year 2022</option>
+              <option value="2023">Year 2023</option>
+              <option value="2024">Year 2024</option>
+              <option value="2025">Year 2025</option>
+              <option value="2026" selected>Year 2026 (Till Date)</option>
+              <option value="2027">Year 2027 (Long-Horizon)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 text-xs">
+          <div class="bg-blue-900/40 border border-blue-700/60 rounded-xl p-3.5">
+            <span class="text-blue-300 uppercase font-semibold block text-[10px]">Expected Daily Revenue</span>
+            <strong id="rr-daily-sales" class="text-xl sm:text-2xl font-black text-white block mt-0.5">$5,872.08 / day</strong>
+            <span class="text-[10px] text-blue-300">Based on annual projection</span>
+          </div>
+
+          <div class="bg-emerald-900/40 border border-emerald-700/60 rounded-xl p-3.5">
+            <span class="text-emerald-300 uppercase font-semibold block text-[10px]">Expected Daily Profit</span>
+            <strong id="rr-daily-profit" class="text-xl sm:text-2xl font-black text-emerald-400 block mt-0.5">$732.05 / day</strong>
+            <span class="text-[10px] text-emerald-300">Healthy 12.5% margin</span>
+          </div>
+
+          <div class="bg-indigo-900/40 border border-indigo-700/60 rounded-xl p-3.5">
+            <span class="text-indigo-300 uppercase font-semibold block text-[10px]">Expected Daily Orders</span>
+            <strong id="rr-daily-orders" class="text-xl sm:text-2xl font-black text-indigo-200 block mt-0.5">19 orders / day</strong>
+            <span class="text-[10px] text-indigo-300">Daily transaction velocity</span>
+          </div>
+
+          <div class="bg-amber-900/40 border border-amber-700/60 rounded-xl p-3.5">
+            <span class="text-amber-300 uppercase font-semibold block text-[10px]">Peak Season Daily Run-Rate</span>
+            <strong id="rr-peak-sales" class="text-xl sm:text-2xl font-black text-amber-300 block mt-0.5">$10,810.00 / day</strong>
+            <span class="text-[10px] text-amber-300">Estimated Nov/Dec volume</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 2: AI FORECAST SEARCH BAR & SIMULATOR                        -->
+    <!-- ================================================================= -->
+    <div id="view-search" class="space-y-6 hidden">
+
+      <!-- Natural Language Search Section -->
+      <section class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-blue-50/40">
+        <div class="max-w-3xl mx-auto text-center space-y-3">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 border border-blue-200">
+            <i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-blue-600"></i> AI Forecast Search Engine
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Search Future Predicted Sales</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Query future revenue forecasts by month, quarter, year, or natural language (2018 through 2027).</p>
+
+          <!-- Search Bar Input -->
+          <div class="relative mt-4">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+              <i class="fa-solid fa-magnifying-glass text-lg"></i>
+            </div>
+            <input 
+              type="text" 
+              id="search-input" 
+              onkeydown="if(event.key === 'Enter') executeSearch()"
+              placeholder="Search future sales (e.g. 'Nov 2018', 'Q4 2024', '2026', 'December', 'Month 52')..." 
+              class="w-full pl-12 pr-32 py-3.5 bg-white border-2 border-slate-300 hover:border-blue-500 focus:border-blue-600 rounded-xl text-sm font-semibold text-slate-800 shadow-sm focus:outline-none focus:ring-4 focus:ring-blue-100 transition"
+            />
+            <button 
+              type="button" 
+              onclick="executeSearch()"
+              class="absolute right-2 top-2 bottom-2 px-5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg transition shadow flex items-center gap-1.5"
+            >
+              <span>Search</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Quick Search Pill Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-2 text-xs">
+            <span class="text-slate-400 font-semibold">Quick Search:</span>
+            <button onclick="setQueryAndSearch('Nov 2018')" class="px-3 py-1 bg-white hover:bg-blue-50 border border-slate-200 rounded-full font-medium text-slate-700 hover:text-blue-600 transition">Nov 2018</button>
+            <button onclick="setQueryAndSearch('Q4 2024')" class="px-3 py-1 bg-white hover:bg-blue-50 border border-slate-200 rounded-full font-medium text-slate-700 hover:text-blue-600 transition">Q4 2024</button>
+            <button onclick="setQueryAndSearch('2026')" class="px-3 py-1 bg-white hover:bg-blue-50 border border-slate-200 rounded-full font-medium text-slate-700 hover:text-blue-600 transition">Year 2026 (Till Date)</button>
+            <button onclick="setQueryAndSearch('2027')" class="px-3 py-1 bg-white hover:bg-blue-50 border border-slate-200 rounded-full font-medium text-slate-700 hover:text-blue-600 transition">Full Year 2027</button>
+            <button onclick="setQueryAndSearch('Dec 2027')" class="px-3 py-1 bg-white hover:bg-blue-50 border border-slate-200 rounded-full font-medium text-slate-700 hover:text-blue-600 transition">Dec 2027 (Peak)</button>
+          </div>
+        </div>
+
+        <!-- Search Results Area -->
+        <div id="search-results-area" class="mt-6 max-w-4xl mx-auto hidden">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- Interactive Forecast Simulation Form -->
+      <section class="glass-card rounded-2xl p-6 border-t-4 border-blue-600 shadow-sm max-w-4xl mx-auto">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-bold text-lg text-slate-900">Interactive Month-by-Month Simulator</h3>
+            <p class="text-xs text-slate-500">Pick any target month and year from 2018 to 2027 to calculate multi-metric forecasts.</p>
+          </div>
+          <div class="bg-blue-100 text-blue-700 p-2 rounded-lg">
+            <i class="fa-solid fa-robot text-lg"></i>
+          </div>
+        </div>
+
+        <form id="prediction-form" onsubmit="handlePrediction(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Target Fiscal Year</label>
+              <select id="pred-year" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                <option value="2018" selected>2018</option>
+                <option value="2019">2019</option>
+                <option value="2020">2020</option>
+                <option value="2021">2021</option>
+                <option value="2022">2022</option>
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026">2026 (Till Date)</option>
+                <option value="2027">2027 (Long-Horizon Horizon)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Target Month</label>
+              <select id="pred-month" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                <option value="1">January (Month 1)</option>
+                <option value="2">February (Month 2)</option>
+                <option value="3">March (Month 3)</option>
+                <option value="4">April (Month 4)</option>
+                <option value="5">May (Month 5)</option>
+                <option value="6">June (Month 6)</option>
+                <option value="7">July (Month 7)</option>
+                <option value="8">August (Month 8)</option>
+                <option value="9">September (Month 9)</option>
+                <option value="10">October (Month 10)</option>
+                <option value="11">November (Month 11 - Holiday Surge)</option>
+                <option value="12">December (Month 12 - Peak Season)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-lg transition duration-200 flex items-center justify-center gap-2 shadow">
+            <i class="fa-solid fa-wand-magic-sparkles text-blue-400"></i>
+            <span>Calculate Multi-Metric AI Projection</span>
+          </button>
+        </form>
+
+        <!-- Prediction Result Display -->
+        <div id="pred-result-card" class="mt-6 hidden bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl p-5 shadow-xl border border-blue-800">
+          <div class="flex items-center justify-between text-xs text-blue-300 font-semibold uppercase tracking-wider mb-2">
+            <span id="res-target-label">Forecast Target</span>
+            <span class="bg-blue-800 px-2.5 py-0.5 rounded-full text-blue-200">Champion AI Model</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-3">
+            <div class="bg-blue-900/50 border border-blue-700/60 rounded-xl p-2.5">
+              <span class="text-[10px] text-blue-300 uppercase font-semibold block">Projected Revenue</span>
+              <span id="res-sales-val" class="text-xl font-black text-white">$0.00</span>
+            </div>
+            <div class="bg-emerald-900/50 border border-emerald-700/60 rounded-xl p-2.5">
+              <span class="text-[10px] text-emerald-300 uppercase font-semibold block">Net Profit</span>
+              <span id="res-profit-val" class="text-xl font-black text-emerald-400">$0.00</span>
+            </div>
+            <div class="bg-indigo-900/50 border border-indigo-700/60 rounded-xl p-2.5">
+              <span class="text-[10px] text-indigo-300 uppercase font-semibold block">Estimated Orders</span>
+              <span id="res-orders-val" class="text-xl font-black text-indigo-200">0</span>
+            </div>
+            <div class="bg-amber-900/50 border border-amber-700/60 rounded-xl p-2.5">
+              <span class="text-[10px] text-amber-300 uppercase font-semibold block">Units Sold</span>
+              <span id="res-qty-val" class="text-xl font-black text-amber-300">0</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-2.5 mt-2 border-t border-blue-800/60 text-xs">
+            <div>
+              <span class="text-blue-300 block">Projected Margin:</span>
+              <span id="res-margin-val" class="font-bold text-emerald-400">0.0%</span>
+            </div>
+            <div>
+              <span class="text-blue-300 block">Seasonal Factor:</span>
+              <span id="res-comp" class="font-bold text-amber-300">Standard</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 3: EXECUTIVE KPIS & CHARTS                                   -->
+    <!-- ================================================================= -->
+    <div id="view-overview" class="space-y-6 hidden">
+
+      <!-- Executive KPI Cards -->
+      <section>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-gauge-high text-blue-600"></i> Commercial Performance Indicators
+          </h2>
+          <span class="text-xs text-slate-500 font-medium">Dataset Scope: 2014 – 2017 (4 Fiscal Years)</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+          <div class="glass-card rounded-xl p-5 hover:shadow-lg transition">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Total Sales</span>
+            <div id="kpi-sales" class="text-2xl font-extrabold text-slate-900">$2,297,200.86</div>
+            <span class="text-xs text-emerald-600 font-semibold mt-1 inline-block">Cumulative 4-Year Revenue</span>
+          </div>
+
+          <div class="glass-card rounded-xl p-5 hover:shadow-lg transition">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Net Profit</span>
+            <div id="kpi-profit" class="text-2xl font-extrabold text-emerald-600">$286,397.02</div>
+            <span id="kpi-margin" class="text-xs text-slate-500 font-semibold mt-1 inline-block">Margin: 12.47%</span>
+          </div>
+
+          <div class="glass-card rounded-xl p-5 hover:shadow-lg transition">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Total Orders</span>
+            <div id="kpi-orders" class="text-2xl font-extrabold text-slate-900">5,009</div>
+            <span id="kpi-customers" class="text-xs text-slate-500 font-medium mt-1 inline-block">793 unique buyers</span>
+          </div>
+
+          <div class="glass-card rounded-xl p-5 hover:shadow-lg transition">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Units Sold</span>
+            <div id="kpi-quantity" class="text-2xl font-extrabold text-slate-900">37,873</div>
+            <span class="text-xs text-slate-500 font-medium mt-1 inline-block">Commercial items</span>
+          </div>
+
+          <div class="glass-card rounded-xl p-5 hover:shadow-lg transition">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Top Region</span>
+            <div id="kpi-top-region" class="text-xl font-bold text-slate-900">West</div>
+            <span id="kpi-top-region-val" class="text-xs text-emerald-600 font-semibold mt-1 inline-block">$725,458</span>
+          </div>
+
+          <div class="glass-card rounded-xl p-5 hover:shadow-lg transition">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Top Category</span>
+            <div id="kpi-top-category" class="text-xl font-bold text-slate-900">Technology</div>
+            <span id="kpi-top-category-val" class="text-xs text-emerald-600 font-semibold mt-1 inline-block">$836,154</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Grid -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="glass-card rounded-xl p-6 lg:col-span-2 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-slate-900">48-Month Historical Sales & Profit Trajectory</h3>
+              <p class="text-xs text-slate-500">Monthly financial performance (Jan 2014 – Dec 2017)</p>
+            </div>
+            <span class="text-xs bg-blue-50 text-blue-700 px-2.5 py-1 rounded font-semibold border border-blue-200">Monthly Series</span>
+          </div>
+          <div class="relative h-72">
+            <canvas id="monthlyTrendChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-slate-900">Sales by Region</h3>
+              <p class="text-xs text-slate-500">Geographic revenue contribution</p>
+            </div>
+            <i class="fa-solid fa-chart-pie text-slate-400"></i>
+          </div>
+          <div class="relative h-72 flex items-center justify-center">
+            <canvas id="regionChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-6 lg:col-span-2 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-slate-900">Sales vs. Profit by Category</h3>
+              <p class="text-xs text-slate-500">Profitability margin breakdown across product lines</p>
+            </div>
+            <i class="fa-solid fa-chart-column text-slate-400"></i>
+          </div>
+          <div class="relative h-72">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-slate-900">Forecast Test Curve</h3>
+              <p class="text-xs text-slate-500">Champion Model vs Actual test values</p>
+            </div>
+            <span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-semibold border border-emerald-200">Validation</span>
+          </div>
+          <div class="relative h-72">
+            <canvas id="comparisonChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 4: MODEL BENCHMARKING (BEST MODEL SELECTION)                 -->
+    <!-- ================================================================= -->
+    <div id="view-models" class="space-y-6 hidden">
+
+      <section class="glass-card rounded-2xl p-6 shadow-sm border-t-4 border-emerald-600">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="p-2 bg-emerald-100 text-emerald-700 rounded-lg text-base">
+                <i class="fa-solid fa-trophy"></i>
+              </span>
+              <h3 class="font-black text-xl text-slate-900">Model Benchmarking Leaderboard</h3>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Cross-algorithm validation evaluated on chronological test split with automated Champion selection.</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold flex items-center gap-1.5 border border-emerald-300">
+              <i class="fa-solid fa-check-double text-emerald-600"></i>
+              <span>Best Model Deployed</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto mt-4 rounded-xl border border-slate-200">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 uppercase text-slate-600 font-bold">
+              <tr class="border-b border-slate-200">
+                <th class="py-3 px-4">Algorithm / Regressor</th>
+                <th class="py-3 px-3">MAE ($)</th>
+                <th class="py-3 px-3">RMSE ($)</th>
+                <th class="py-3 px-3">MAPE</th>
+                <th class="py-3 px-3">Holdout R²</th>
+                <th class="py-3 px-3">CV R²</th>
+                <th class="py-3 px-3">Combined</th>
+                <th class="py-3 px-4 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody id="models-table-body" class="divide-y divide-slate-100 font-medium">
+              <tr>
+                <td colspan="8" class="py-6 text-center text-slate-400">Loading benchmark evaluation metrics...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-4 p-4 bg-emerald-50/70 rounded-xl text-xs text-emerald-950 flex items-start gap-3 border border-emerald-200">
+          <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 text-base"></i>
+          <div>
+            <strong class="font-bold block">Champion Selection Architecture (v3.0):</strong>
+            <span>Benchmarks 9 regressors (Linear, Ridge, ElasticNet, Huber, Extra Trees, Random Forest, Gradient Boosting, AdaBoost &amp; Hybrid Ensemble) using both a chronological holdout split and 3-fold <code>TimeSeriesSplit</code> cross-validation. Champion selection optimizes <code>(Holdout R² + CV R²) / 2</code> to prevent overfitting on short retail time series, and automatically computes empirical 80%/95% prediction intervals.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Forecast Breakdown by Category & Region -->
+      <section class="glass-card rounded-2xl p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3">
+          <div>
+            <h3 class="font-black text-lg text-slate-900">Forecast Breakdown by Category &amp; Region</h3>
+            <p id="breakdown-total-label" class="text-xs text-slate-500 mt-0.5">Select a target forecast year to view projected revenue and profit mix.</p>
+          </div>
+          <select id="breakdown-year" onchange="window.enterprise && enterprise.loadForecastBreakdown()" class="bg-slate-100 border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-bold text-slate-800">
+            <option value="2018">2018</option>
+            <option value="2019" selected>2019</option>
+            <option value="2020">2020</option>
+            <option value="2021">2021</option>
+            <option value="2022">2022</option>
+            <option value="2023">2023</option>
+            <option value="2025">2025</option>
+            <option value="2027">2027</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4">
+          <div class="h-64"><canvas id="chart-breakdown-cat"></canvas></div>
+          <div class="h-64"><canvas id="chart-breakdown-reg"></canvas></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 5: DEEP ANALYTICS SUITE                                      -->
+    <!-- ================================================================= -->
+    <div id="view-deep" class="space-y-6 hidden">
+      <div class="glass-card rounded-2xl p-5 border border-slate-200">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-xl font-black text-slate-900"><i class="fa-solid fa-layer-group text-indigo-600 mr-2"></i>Deep Commercial Analytics</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Sub-category profitability, discount elasticity, shipping efficiency, state rankings &amp; loss-making SKUs.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <select id="deep-filter-region" onchange="enterprise.loadDeepAnalytics(true)" class="bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 font-semibold">
+              <option value="">All Regions</option>
+              <option value="West">West</option>
+              <option value="East">East</option>
+              <option value="Central">Central</option>
+              <option value="South">South</option>
+            </select>
+            <select id="deep-filter-category" onchange="enterprise.loadDeepAnalytics(true)" class="bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 font-semibold">
+              <option value="">All Categories</option>
+              <option value="Technology">Technology</option>
+              <option value="Furniture">Furniture</option>
+              <option value="Office Supplies">Office Supplies</option>
+            </select>
+            <select id="deep-filter-year" onchange="enterprise.loadDeepAnalytics(true)" class="bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 font-semibold">
+              <option value="">All Years</option>
+              <option value="2014">2014</option>
+              <option value="2015">2015</option>
+              <option value="2016">2016</option>
+              <option value="2017">2017</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+          <div class="bg-red-50 border border-red-200 rounded-xl p-4">
+            <div class="text-[11px] font-bold text-red-700 uppercase">Total Loss Exposure</div>
+            <div id="deep-kpi-loss" class="text-2xl font-black text-red-700 mt-1">-</div>
+            <div id="deep-kpi-loss-orders" class="text-xs text-red-600 mt-0.5">-</div>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+            <div class="text-[11px] font-bold text-blue-700 uppercase">Sub-Categories Analyzed</div>
+            <div id="deep-kpi-subcats" class="text-2xl font-black text-blue-900 mt-1">-</div>
+            <div id="deep-kpi-top-sub" class="text-xs text-blue-700 mt-0.5">-</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+            <div class="text-[11px] font-bold text-emerald-700 uppercase">Fastest Shipping Mode</div>
+            <div id="deep-kpi-fast-ship" class="text-2xl font-black text-emerald-900 mt-1">-</div>
+            <div id="deep-kpi-fast-days" class="text-xs text-emerald-700 mt-0.5">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section class="glass-card rounded-2xl p-5">
+          <h3 class="font-bold text-slate-900 mb-3">Sub-Category Sales vs Profit</h3>
+          <div class="h-96"><canvas id="chart-subcategories"></canvas></div>
+        </section>
+        <div class="space-y-6">
+          <section class="glass-card rounded-2xl p-5">
+            <h3 class="font-bold text-slate-900 mb-3">Discount Elasticity vs Profit &amp; Margin</h3>
+            <div class="h-56"><canvas id="chart-discounts"></canvas></div>
+          </section>
+          <section class="glass-card rounded-2xl p-5">
+            <h3 class="font-bold text-slate-900 mb-3">Revenue Mix by Customer Segment</h3>
+            <div class="h-56"><canvas id="chart-segments"></canvas></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section class="glass-card rounded-2xl p-5 overflow-x-auto">
+          <h3 class="font-bold text-slate-900 mb-3">Top States Performance</h3>
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-600 uppercase">
+              <tr><th class="py-2 px-3">State</th><th class="py-2 px-3">Region</th><th class="py-2 px-3 text-right">Sales</th><th class="py-2 px-3 text-right">Profit</th><th class="py-2 px-3 text-right">Margin</th></tr>
+            </thead>
+            <tbody id="states-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </section>
+        <section class="glass-card rounded-2xl p-5 overflow-x-auto">
+          <h3 class="font-bold text-slate-900 mb-3">Shipping Mode Efficiency</h3>
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-600 uppercase">
+              <tr><th class="py-2 px-3">Mode</th><th class="py-2 px-3 text-right">Orders</th><th class="py-2 px-3 text-right">Avg Days</th><th class="py-2 px-3 text-right">Sales</th><th class="py-2 px-3 text-right">Margin</th></tr>
+            </thead>
+            <tbody id="shipping-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </section>
+      </div>
+
+      <section class="glass-card rounded-2xl p-5 overflow-x-auto">
+        <h3 class="font-bold text-slate-900 mb-3"><i class="fa-solid fa-fire text-red-500 mr-1.5"></i>Top 10 Loss-Making Products</h3>
+        <table class="w-full text-xs text-left">
+          <thead class="bg-red-50 text-red-900 uppercase">
+            <tr><th class="py-2 px-3">Product</th><th class="py-2 px-3">Sub-Category</th><th class="py-2 px-3 text-right">Sales</th><th class="py-2 px-3 text-right">Net Profit</th><th class="py-2 px-3 text-right">Avg Discount</th></tr>
+          </thead>
+          <tbody id="loss-products-body" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 6: CUSTOMER RFM SEGMENTATION SUITE                           -->
+    <!-- ================================================================= -->
+    <div id="view-rfm" class="space-y-6 hidden">
+      <div class="glass-card rounded-2xl p-5 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-black text-slate-900"><i class="fa-solid fa-users-viewfinder text-purple-600 mr-2"></i>Customer RFM Segmentation</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Recency, Frequency &amp; Monetary scoring across all unique retail customers.</p>
+        </div>
+        <a href="/api/download/customer-rfm" class="text-xs bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-bold inline-flex items-center gap-2 self-start">
+          <i class="fa-solid fa-file-csv"></i> Export Full RFM CSV
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-xl p-4"><div class="text-[11px] font-bold text-slate-500 uppercase">Total Customers</div><div id="rfm-total-customers" class="text-2xl font-black text-slate-900 mt-1">-</div></div>
+        <div class="glass-card rounded-xl p-4"><div class="text-[11px] font-bold text-slate-500 uppercase">Champions</div><div id="rfm-champions-count" class="text-2xl font-black text-emerald-700 mt-1">-</div></div>
+        <div class="glass-card rounded-xl p-4"><div class="text-[11px] font-bold text-slate-500 uppercase">Avg Lifetime Value</div><div id="rfm-avg-ltv" class="text-2xl font-black text-blue-700 mt-1">-</div></div>
+        <div class="glass-card rounded-xl p-4"><div class="text-[11px] font-bold text-slate-500 uppercase">Avg Orders / Customer</div><div id="rfm-avg-orders" class="text-2xl font-black text-indigo-700 mt-1">-</div></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section class="glass-card rounded-2xl p-5">
+          <h3 class="font-bold text-slate-900 mb-3">Customer Count by RFM Tier</h3>
+          <div class="h-64"><canvas id="chart-rfm-count"></canvas></div>
+        </section>
+        <section class="glass-card rounded-2xl p-5">
+          <h3 class="font-bold text-slate-900 mb-3">Revenue &amp; Profit by RFM Tier</h3>
+          <div class="h-64"><canvas id="chart-rfm-revenue"></canvas></div>
+        </section>
+      </div>
+
+      <section class="glass-card rounded-2xl p-5 overflow-x-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <h3 class="font-bold text-slate-900">Top VIP Customers</h3>
+          <input id="rfm-search-input" oninput="enterprise.filterCustomers()" type="text" placeholder="Search customer or tier..." class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-purple-500 w-full sm:w-64">
+        </div>
+        <table class="w-full text-xs text-left">
+          <thead class="bg-slate-100 text-slate-600 uppercase">
+            <tr><th class="py-2 px-3">Customer</th><th class="py-2 px-3">Segment</th><th class="py-2 px-3">RFM Tier</th><th class="py-2 px-3 text-right">Recency</th><th class="py-2 px-3 text-right">Orders</th><th class="py-2 px-3 text-right">Revenue</th><th class="py-2 px-3 text-right">Profit</th><th class="py-2 px-3 text-center">Score</th></tr>
+          </thead>
+          <tbody id="rfm-customers-body" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 7: WHAT-IF SCENARIO SIMULATOR                                -->
+    <!-- ================================================================= -->
+    <div id="view-sim" class="space-y-6 hidden">
+      <div class="glass-card rounded-2xl p-6 border-t-4 border-emerald-500">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-xl font-black text-slate-900"><i class="fa-solid fa-sliders text-emerald-600 mr-2"></i>What-If Scenario Simulator</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Adjust commercial levers to model baseline vs scenario sales, profit, and operating margin in real time.</p>
+          </div>
+          <button onclick="enterprise.resetSimulator()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-bold self-start">Reset Levers</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-5">
+          <div class="space-y-4 text-xs bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">Target Forecast Year</label>
+              <select id="sim-year" onchange="enterprise.runSimulator()" class="w-full border border-slate-300 rounded-lg px-3 py-2 font-bold bg-white">
+                <option value="2018">2018</option>
+                <option value="2019" selected>2019</option>
+                <option value="2020">2020</option>
+                <option value="2021">2021</option>
+                <option value="2022">2022</option>
+                <option value="2023">2023</option>
+                <option value="2025">2025</option>
+                <option value="2027">2027</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold text-slate-700"><span>Annual Growth Rate</span><span id="sim-growth-val" class="text-blue-700">+12%</span></div>
+              <input id="sim-growth" type="range" min="-15" max="40" step="1" value="12" oninput="enterprise.runSimulator()" class="w-full mt-1">
+            </div>
+            <div>
+              <div class="flex justify-between font-bold text-slate-700"><span>Avg Discount Shift</span><span id="sim-discount-val" class="text-amber-700">0%</span></div>
+              <input id="sim-discount" type="range" min="-15" max="20" step="1" value="0" oninput="enterprise.runSimulator()" class="w-full mt-1">
+              <p class="text-[10px] text-slate-400 mt-0.5">Negative values tighten discounts (higher margin, slight volume drag).</p>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold text-slate-700"><span>Q4 Campaign Boost</span><span id="sim-q4-val" class="text-indigo-700">0%</span></div>
+              <input id="sim-q4" type="range" min="-20" max="40" step="1" value="0" oninput="enterprise.runSimulator()" class="w-full mt-1">
+            </div>
+            <div>
+              <div class="flex justify-between font-bold text-slate-700"><span>Operational Margin Shift</span><span id="sim-margin-val" class="text-emerald-700">0 pts</span></div>
+              <input id="sim-margin" type="range" min="-10" max="15" step="0.5" value="0" oninput="enterprise.runSimulator()" class="w-full mt-1">
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 space-y-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <div class="text-[10px] font-bold text-slate-500 uppercase">Baseline Sales</div>
+                <div id="sim-base-sales" class="text-lg font-black text-slate-800 mt-1">-</div>
+              </div>
+              <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
+                <div class="text-[10px] font-bold text-blue-700 uppercase">Scenario Sales</div>
+                <div id="sim-scen-sales" class="text-lg font-black text-blue-900 mt-1">-</div>
+                <div id="sim-sales-delta" class="text-xs font-bold mt-1">-</div>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                <div class="text-[10px] font-bold text-emerald-700 uppercase">Scenario Profit</div>
+                <div id="sim-scen-profit" class="text-lg font-black text-emerald-900 mt-1">-</div>
+                <div id="sim-profit-delta" class="text-xs font-bold mt-1">-</div>
+              </div>
+              <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3">
+                <div class="text-[10px] font-bold text-indigo-700 uppercase">Scenario Margin</div>
+                <div id="sim-scen-margin" class="text-lg font-black text-indigo-900 mt-1">-</div>
+              </div>
+            </div>
+            <div class="h-72 bg-white rounded-xl border border-slate-200 p-3"><canvas id="chart-simulator"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 8: AUTO-INSIGHTS & ANOMALY DETECTOR                          -->
+    <!-- ================================================================= -->
+    <div id="view-insights" class="space-y-6 hidden">
+      <section class="glass-card rounded-2xl p-6">
+        <div class="pb-4 border-b border-slate-100">
+          <h2 class="text-xl font-black text-slate-900"><i class="fa-solid fa-bolt text-rose-500 mr-2"></i>Auto-Generated Executive Insights</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Live diagnostic takeaways synthesized directly from 9,994 validated transactions.</p>
+        </div>
+        <div id="insights-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"></div>
+      </section>
+
+      <section class="glass-card rounded-2xl p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg font-black text-slate-900">Statistical Anomaly Detector (Z-Score)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Flags abnormal daily &amp; monthly revenue spikes/dips exceeding the selected standard deviation threshold.</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs bg-slate-100 px-3 py-2 rounded-lg">
+            <span class="font-bold text-slate-600">Threshold:</span>
+            <input id="anom-z-slider" type="range" min="1.5" max="4.0" step="0.1" value="2.0" oninput="enterprise.loadInsightsAndAnomalies()" class="w-28">
+            <span id="anom-z-val" class="font-mono font-black text-rose-600">2.0σ</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3"><div class="text-[10px] font-bold text-amber-700 uppercase">Daily Anomalies</div><div id="anom-daily-count" class="text-2xl font-black text-amber-900 mt-0.5">-</div></div>
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3"><div class="text-[10px] font-bold text-blue-700 uppercase">Monthly Anomalies</div><div id="anom-monthly-count" class="text-2xl font-black text-blue-900 mt-0.5">-</div></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-[10px] font-bold text-slate-600 uppercase">Daily Mean Sales</div><div id="anom-daily-mean" class="text-2xl font-black text-slate-900 mt-0.5">-</div></div>
+        </div>
+
+        <div class="h-64 mt-4"><canvas id="chart-anomalies"></canvas></div>
+
+        <div class="overflow-x-auto mt-4 rounded-xl border border-slate-200">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-600 uppercase">
+              <tr><th class="py-2 px-3">Date</th><th class="py-2 px-3">Type</th><th class="py-2 px-3 text-right">Sales</th><th class="py-2 px-3 text-right">Profit</th><th class="py-2 px-3 text-right">Orders</th><th class="py-2 px-3 text-right">Z-Score</th><th class="py-2 px-3 text-right">Severity</th></tr>
+            </thead>
+            <tbody id="anomalies-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-auto">
+    <p>Sales Analysis & Forecasting Intelligence Platform • Built with FastAPI, Scikit-Learn & Chart.js</p>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    let monthlyChart = null;
+    let regionChart = null;
+    let categoryChart = null;
+    let comparisonChart = null;
+    let dailySalesChart = null;
+    let dayOfWeekChart = null;
+
+    let allDailyRecords = [];
+    let filteredDailyRecords = [];
+
+    // Tab Navigation with instant chart re-render
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      const btn = document.getElementById(`btn-${tabId}`);
+      if (btn) btn.classList.add("active");
+
+      const views = ["view-daily", "view-search", "view-overview", "view-models", "view-deep", "view-rfm", "view-sim", "view-insights"];
+      views.forEach(v => {
+        const el = document.getElementById(v);
+        if (el) el.classList.add("hidden");
+      });
+
+      if (tabId === "tab-daily") {
+        document.getElementById("view-daily").classList.remove("hidden");
+        setTimeout(() => {
+          if (dailySalesChart) dailySalesChart.resize();
+          if (dayOfWeekChart) dayOfWeekChart.resize();
+        }, 50);
+      } else if (tabId === "tab-search") {
+        document.getElementById("view-search").classList.remove("hidden");
+      } else if (tabId === "tab-overview") {
+        document.getElementById("view-overview").classList.remove("hidden");
+        setTimeout(() => { loadOverviewCharts(); }, 50);
+      } else if (tabId === "tab-models") {
+        document.getElementById("view-models").classList.remove("hidden");
+        loadModelsLeaderboard();
+        setTimeout(() => { if (window.enterprise) enterprise.loadForecastBreakdown(); }, 50);
+      } else if (tabId === "tab-deep") {
+        document.getElementById("view-deep").classList.remove("hidden");
+        setTimeout(() => { if (window.enterprise) { enterprise.loadDeepAnalytics(); enterprise.resizeAll(); } }, 50);
+      } else if (tabId === "tab-rfm") {
+        document.getElementById("view-rfm").classList.remove("hidden");
+        setTimeout(() => { if (window.enterprise) { enterprise.loadCustomerRFM(); enterprise.resizeAll(); } }, 50);
+      } else if (tabId === "tab-sim") {
+        document.getElementById("view-sim").classList.remove("hidden");
+        setTimeout(() => { if (window.enterprise) { enterprise.runSimulator(); enterprise.resizeAll(); } }, 50);
+      } else if (tabId === "tab-insights") {
+        document.getElementById("view-insights").classList.remove("hidden");
+        setTimeout(() => { if (window.enterprise) { enterprise.loadInsightsAndAnomalies(); enterprise.resizeAll(); } }, 50);
+      }
+    }
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById("toast");
+      toast.className = isError 
+        ? "rounded-xl p-4 text-xs sm:text-sm font-semibold bg-red-100 text-red-800 border border-red-300 block mb-6 shadow"
+        : "rounded-xl p-4 text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300 block mb-6 shadow";
+      toast.innerHTML = `<i class="fa-solid ${isError ? 'fa-triangle-exclamation' : 'fa-check'} mr-2"></i> ${message}`;
+      setTimeout(() => { toast.classList.add("hidden"); }, 5000);
+    }
+
+    // -------------------------------------------------------------
+    // DAILY SALES LOGIC
+    // -------------------------------------------------------------
+    async function loadDailyAnalytics(year = null, month = null) {
+      try {
+        let url = "/api/analytics/daily?limit=1500";
+        if (year) url += `&year=${year}`;
+        if (month) url += `&month=${month}`;
+
+        const res = await fetch(url);
+        const data = await res.json();
+
+        // Summary KPIs
+        const s = data.summary;
+        document.getElementById("daily-kpi-avg-sales").innerText = "$" + s.avg_daily_sales.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById("daily-kpi-avg-orders").innerText = s.avg_daily_orders.toLocaleString();
+        document.getElementById("daily-kpi-margin").innerText = `${s.margin_pct}%`;
+        document.getElementById("daily-kpi-profit").innerText = `Total Net: $${s.total_profit.toLocaleString(undefined, {maximumFractionDigits: 0})}`;
+        document.getElementById("daily-kpi-days-count").innerText = `${s.total_days.toLocaleString()} Days`;
+
+        if (s.peak_day) {
+          document.getElementById("daily-kpi-peak-sales").innerText = "$" + s.peak_day.sales.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+          document.getElementById("daily-kpi-peak-date").innerText = `${s.peak_day.date} (${s.peak_day.day_name})`;
+        }
+
+        // Subtitle
+        let sub = `Displaying ${data.records.length} selling days`;
+        if (year) sub += ` for ${year}`;
+        if (month) {
+          const mNames = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+          sub += ` (${mNames[month]})`;
+        }
+        document.getElementById("daily-chart-subtitle").innerText = sub;
+
+        // Render Daily Trajectory Chart
+        renderDailyChart(data.records);
+
+        // Render Day of Week Chart (if present)
+        if (data.day_of_week && data.day_of_week.length > 0) {
+          renderDayOfWeekChart(data.day_of_week);
+        }
+
+        // Populate Table
+        allDailyRecords = data.records;
+        filteredDailyRecords = [...allDailyRecords];
+        renderDailyTable(filteredDailyRecords);
+
+      } catch (err) {
+        console.error("Error loading daily analytics:", err);
+      }
+    }
+
+    function renderDailyChart(records) {
+      const labels = records.map(r => r.Date);
+      const sales = records.map(r => r.Sales);
+      const profit = records.map(r => r.Profit);
+
+      const ctx = document.getElementById("dailySalesChart").getContext("2d");
+      if (dailySalesChart) dailySalesChart.destroy();
+
+      dailySalesChart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: "Daily Sales ($)",
+              data: sales,
+              borderColor: "#2563eb",
+              backgroundColor: "rgba(37, 99, 235, 0.08)",
+              borderWidth: 1.5,
+              tension: 0.1,
+              pointRadius: records.length > 100 ? 0 : 2.5,
+              fill: true
+            },
+            {
+              label: "Daily Profit ($)",
+              data: profit,
+              borderColor: "#059669",
+              backgroundColor: "transparent",
+              borderWidth: 1.2,
+              borderDash: [3, 3],
+              tension: 0.1,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { position: "top" },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: $${ctx.parsed.y.toLocaleString(undefined, {minimumFractionDigits: 2})}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { maxTicksLimit: 12, font: { size: 10 } }
+            },
+            y: {
+              ticks: {
+                callback: (val) => "$" + (val >= 1000 ? (val / 1000).toFixed(0) + "k" : val)
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderDayOfWeekChart(dowData) {
+      const labels = dowData.map(d => d.day);
+      const sales = dowData.map(d => d.total_sales);
+
+      const ctx = document.getElementById("dayOfWeekChart").getContext("2d");
+      if (dayOfWeekChart) dayOfWeekChart.destroy();
+
+      dayOfWeekChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: "Total Sales ($)",
+            data: sales,
+            backgroundColor: ["#3b82f6", "#6366f1", "#8b5cf6", "#ec4899", "#10b981", "#f59e0b", "#06b6d4"],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `Sales: $${ctx.parsed.y.toLocaleString(undefined, {minimumFractionDigits: 2})}`
+              }
+            }
+          },
+          scales: {
+            y: {
+              ticks: { callback: (val) => "$" + (val / 1000) + "k" }
+            }
+          }
+        }
+      });
+    }
+
+    function renderDailyTable(records) {
+      const tbody = document.getElementById("daily-table-body");
+      document.getElementById("daily-table-count").innerText = `${records.length.toLocaleString()} matching days`;
+
+      if (records.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">No records found.</td></tr>`;
+        return;
+      }
+
+      // Display up to 100 rows in viewport
+      const slice = records.slice(0, 100);
+      tbody.innerHTML = slice.map(r => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-2 px-3 font-bold text-slate-900">${r.Date}</td>
+          <td class="py-2 px-3 text-slate-500">${r.Day_Name}</td>
+          <td class="py-2 px-3 text-right font-bold text-blue-600">$${r.Sales.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
+          <td class="py-2 px-3 text-right font-semibold ${r.Profit >= 0 ? 'text-emerald-600' : 'text-red-500'}">$${r.Profit.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
+          <td class="py-2 px-3 text-right text-slate-700">${r.Orders}</td>
+          <td class="py-2 px-3 text-right text-slate-700">${r.Quantity}</td>
+          <td class="py-2 px-3 text-right font-bold ${r.Margin_Pct >= 10 ? 'text-emerald-600' : 'text-slate-700'}">${r.Margin_Pct}%</td>
+          <td class="py-2 px-3 text-right text-slate-900 font-medium">$${r.Avg_Order_Value.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
+        </tr>
+      `).join("");
+    }
+
+    function filterDailyTable() {
+      const q = document.getElementById("daily-table-search").value.toLowerCase().trim();
+      if (!q) {
+        filteredDailyRecords = [...allDailyRecords];
+      } else {
+        filteredDailyRecords = allDailyRecords.filter(r => 
+          r.Date.toLowerCase().includes(q) || 
+          r.Day_Name.toLowerCase().includes(q)
+        );
+      }
+      renderDailyTable(filteredDailyRecords);
+    }
+
+    function applyDailyFilters() {
+      const y = document.getElementById("daily-filter-year").value;
+      const m = document.getElementById("daily-filter-month").value;
+      loadDailyAnalytics(y ? parseInt(y) : null, m ? parseInt(m) : null);
+    }
+
+    function setDailyPreset(preset) {
+      const ySelect = document.getElementById("daily-filter-year");
+      const mSelect = document.getElementById("daily-filter-month");
+
+      if (preset === "all") {
+        ySelect.value = "";
+        mSelect.value = "";
+        loadDailyAnalytics();
+      } else if (preset === "2017") {
+        ySelect.value = "2017";
+        mSelect.value = "";
+        loadDailyAnalytics(2017);
+      } else if (preset === "nov2017") {
+        ySelect.value = "2017";
+        mSelect.value = "11";
+        loadDailyAnalytics(2017, 11);
+      } else if (preset === "top10") {
+        const sorted = [...allDailyRecords].sort((a, b) => b.Sales - a.Sales).slice(0, 10);
+        renderDailyTable(sorted);
+        renderDailyChart(sorted);
+        document.getElementById("daily-chart-subtitle").innerText = "Displaying Top 10 Highest Sales Days on Record";
+      }
+    }
+
+    function calculateDailyRunRate() {
+      const yr = parseInt(document.getElementById("runrate-year").value);
+      const annualProjections = {
+        2018: 841951,
+        2019: 966810,
+        2020: 1110200,
+        2021: 1274800,
+        2022: 1463800,
+        2023: 1680900,
+        2024: 1930100,
+        2025: 2035000,
+        2026: 2143309,
+        2027: 2363430
+      };
+
+      const annual = annualProjections[yr] || 2143309;
+      const dailySales = annual / 365;
+      const dailyProfit = dailySales * 0.125;
+      const dailyOrders = Math.round(dailySales / 310);
+      const peakDaySales = dailySales * 1.84;
+
+      document.getElementById("rr-daily-sales").innerText = "$" + dailySales.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " / day";
+      document.getElementById("rr-daily-profit").innerText = "$" + dailyProfit.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " / day";
+      document.getElementById("rr-daily-orders").innerText = `${dailyOrders} orders / day`;
+      document.getElementById("rr-peak-sales").innerText = "$" + peakDaySales.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " / day";
+    }
+
+    // -------------------------------------------------------------
+    // SEARCH & PREDICTION LOGIC
+    // -------------------------------------------------------------
+    function setQueryAndSearch(q) {
+      switchTab('tab-search');
+      document.getElementById("search-input").value = q;
+      executeSearch();
+    }
+
+    async function executeSearch() {
+      const q = document.getElementById("search-input").value.trim();
+      if (!q) return;
+
+      const resultsArea = document.getElementById("search-results-area");
+      resultsArea.classList.remove("hidden");
+      resultsArea.innerHTML = `
+        <div class="p-6 text-center text-slate-500 bg-white rounded-xl border border-slate-200">
+          <i class="fa-solid fa-circle-notch fa-spin text-2xl text-blue-600 mb-2"></i>
+          <p class="text-sm font-semibold">Forecasting sales for "${q}"...</p>
+        </div>
+      `;
+
+      try {
+        const res = await fetch(`/api/search-predict?q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+
+        if (data.type === "single") {
+          resultsArea.innerHTML = `
+            <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl p-6 sm:p-7 shadow-xl border border-blue-800">
+              <div class="flex items-center justify-between text-xs text-blue-300 font-semibold uppercase tracking-wider mb-3">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-chart-line text-blue-400"></i> AI Commercial Forecast</span>
+                <span class="bg-blue-800 text-blue-200 px-3 py-1 rounded-full font-bold">${data.seasonal_factor}</span>
+              </div>
+              
+              <div class="mb-4">
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-white">${data.title}</h3>
+                <p class="text-xs text-blue-200 mt-1">Multi-metric prediction generated by Champion AI Suite</p>
+              </div>
+
+              <!-- Metric Grid -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4">
+                <div class="bg-blue-900/40 border border-blue-700/60 rounded-xl p-3">
+                  <span class="text-[11px] text-blue-300 uppercase font-semibold block">Projected Revenue</span>
+                  <span class="text-xl sm:text-2xl font-black text-white">${data.formatted_sales}</span>
+                </div>
+                <div class="bg-emerald-900/40 border border-emerald-700/60 rounded-xl p-3">
+                  <span class="text-[11px] text-emerald-300 uppercase font-semibold block">Net Profit</span>
+                  <span class="text-xl sm:text-2xl font-black text-emerald-400">${data.formatted_profit}</span>
+                </div>
+                <div class="bg-indigo-900/40 border border-indigo-700/60 rounded-xl p-3">
+                  <span class="text-[11px] text-indigo-300 uppercase font-semibold block">Order Volume</span>
+                  <span class="text-xl sm:text-2xl font-black text-indigo-200">${data.predicted_orders.toLocaleString()}</span>
+                  <span class="text-[10px] text-indigo-300 block">Orders</span>
+                </div>
+                <div class="bg-amber-900/40 border border-amber-700/60 rounded-xl p-3">
+                  <span class="text-[11px] text-amber-300 uppercase font-semibold block">Units Distributed</span>
+                  <span class="text-xl sm:text-2xl font-black text-amber-300">${data.predicted_quantity.toLocaleString()}</span>
+                  <span class="text-[10px] text-amber-200 block">Units</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-3 border-t border-blue-800/60 text-xs">
+                <div>
+                  <span class="text-blue-300 block">Projected Profit Margin:</span>
+                  <span class="font-bold text-emerald-400">${data.margin_pct}%</span>
+                </div>
+                <div>
+                  <span class="text-blue-300 block">Average Order Value (AOV):</span>
+                  <span class="font-bold text-white">$${data.avg_order_value.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
+                </div>
+                <div>
+                  <span class="text-blue-300 block">Estimated 90% Revenue Range:</span>
+                  <span class="font-bold text-blue-100">$${data.confidence_lower.toLocaleString()} – $${data.confidence_upper.toLocaleString()}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (data.type === "year" || data.type === "quarter") {
+          let rows = data.details.map(d => `
+            <tr class="hover:bg-slate-50 transition border-b border-slate-100 text-xs">
+              <td class="py-2.5 px-3 font-bold text-slate-900">${d.month} ${d.year}</td>
+              <td class="py-2.5 px-3 font-semibold text-blue-600 text-right">${d.formatted_sales}</td>
+              <td class="py-2.5 px-3 font-semibold text-emerald-600 text-right">${d.formatted_profit}</td>
+              <td class="py-2.5 px-3 text-slate-700 text-right font-medium">${d.orders.toLocaleString()}</td>
+              <td class="py-2.5 px-3 text-slate-700 text-right font-medium">${d.quantity.toLocaleString()}</td>
+              <td class="py-2.5 px-3 text-slate-900 text-right font-bold">${d.margin_pct}%</td>
+            </tr>
+          `).join("");
+
+          resultsArea.innerHTML = `
+            <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-200 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-2">
+                <div>
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">${data.title}</h3>
+                  <span class="text-xs text-slate-500">${data.details.length} forecasted calendar months</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[11px] uppercase text-slate-400 font-bold block">Total Projected Revenue</span>
+                  <span class="text-2xl sm:text-3xl font-black text-blue-600">${data.formatted_total}</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+                <div>
+                  <span class="text-slate-500 block">Total Net Profit:</span>
+                  <strong class="text-base text-emerald-600 font-extrabold">${data.formatted_profit}</strong>
+                </div>
+                <div>
+                  <span class="text-slate-500 block">Total Order Volume:</span>
+                  <strong class="text-base text-slate-900 font-extrabold">${data.total_orders.toLocaleString()} orders</strong>
+                </div>
+                <div>
+                  <span class="text-slate-500 block">Total Units Sold:</span>
+                  <strong class="text-base text-slate-900 font-extrabold">${data.total_quantity.toLocaleString()} units</strong>
+                </div>
+                <div>
+                  <span class="text-slate-500 block">Blended Profit Margin:</span>
+                  <strong class="text-base text-blue-700 font-extrabold">${data.avg_margin_pct}%</strong>
+                </div>
+              </div>
+
+              <div class="max-h-72 overflow-y-auto rounded-lg border border-slate-200">
+                <table class="w-full text-left">
+                  <thead class="sticky top-0 bg-slate-100 text-[11px] text-slate-600 font-bold uppercase">
+                    <tr>
+                      <th class="py-2.5 px-3">Target Month</th>
+                      <th class="py-2.5 px-3 text-right">Revenue</th>
+                      <th class="py-2.5 px-3 text-right">Profit</th>
+                      <th class="py-2.5 px-3 text-right">Orders</th>
+                      <th class="py-2.5 px-3 text-right">Units</th>
+                      <th class="py-2.5 px-3 text-right">Margin</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rows}</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+      } catch (err) {
+        resultsArea.innerHTML = `
+          <div class="bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 text-xs font-semibold">
+            Failed to fetch forecast. Please ensure the backend server is running.
+          </div>
+        `;
+      }
+    }
+
+    async function handlePrediction(e) {
+      e.preventDefault();
+      const year = parseInt(document.getElementById("pred-year").value);
+      const month = parseInt(document.getElementById("pred-month").value);
+      
+      const baseYear = 2017;
+      const baseMonthNumber = 48;
+      const targetMonthNumber = baseMonthNumber + ((year - baseYear - 1) * 12) + month;
+
+      try {
+        const res = await fetch("/api/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            month_number: targetMonthNumber,
+            month_name: month,
+            year: year
+          })
+        });
+
+        const data = await res.json();
+        const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        document.getElementById("res-target-label").innerText = `Forecast: ${monthNames[month - 1]} ${year} (Month ${targetMonthNumber})`;
+        document.getElementById("res-sales-val").innerText = "$" + data.predicted_sales.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById("res-profit-val").innerText = "$" + data.predicted_profit.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById("res-orders-val").innerText = data.predicted_orders.toLocaleString();
+        document.getElementById("res-qty-val").innerText = data.predicted_quantity.toLocaleString();
+        document.getElementById("res-margin-val").innerText = `${data.margin_pct}%`;
+        document.getElementById("res-comp").innerText = data.seasonal_factor;
+        
+        document.getElementById("pred-result-card").classList.remove("hidden");
+      } catch (err) {
+        showToast("Failed to generate prediction. Check server connection.", true);
+      }
+    }
+
+    // -------------------------------------------------------------
+    // OVERVIEW CHARTS & MODEL BENCHMARK
+    // -------------------------------------------------------------
+    async function loadOverview() {
+      try {
+        const res = await fetch("/api/overview");
+        const data = await res.json();
+        
+        document.getElementById("kpi-sales").innerText = "$" + data.total_sales.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById("kpi-profit").innerText = "$" + data.total_profit.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById("kpi-margin").innerText = `Margin: ${data.profit_margin_pct}%`;
+        document.getElementById("kpi-orders").innerText = data.total_orders.toLocaleString();
+        document.getElementById("kpi-customers").innerText = `${data.total_customers.toLocaleString()} unique buyers`;
+        document.getElementById("kpi-quantity").innerText = data.total_quantity.toLocaleString();
+        document.getElementById("kpi-top-region").innerText = data.top_region.name;
+        document.getElementById("kpi-top-region-val").innerText = "$" + data.top_region.sales.toLocaleString(undefined, {maximumFractionDigits: 0});
+        document.getElementById("kpi-top-category").innerText = data.top_category.name;
+        document.getElementById("kpi-top-category-val").innerText = "$" + data.top_category.sales.toLocaleString(undefined, {maximumFractionDigits: 0});
+      } catch (err) {
+        console.error("Error loading overview KPIs:", err);
+      }
+    }
+
+    async function loadOverviewCharts() {
+      await loadOverview();
+      await loadMonthlyChart();
+      await loadRegionChart();
+      await loadCategoryChart();
+      await loadComparisonChart();
+    }
+
+    async function loadMonthlyChart() {
+      try {
+        const res = await fetch("/api/analytics/monthly");
+        const data = await res.json();
+        
+        const labels = data.map(d => d.month);
+        const sales = data.map(d => d.sales);
+        const profit = data.map(d => d.profit);
+
+        const ctx = document.getElementById("monthlyTrendChart").getContext("2d");
+        if (monthlyChart) monthlyChart.destroy();
+
+        monthlyChart = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: "Sales ($)",
+                data: sales,
+                borderColor: "#2563eb",
+                backgroundColor: "rgba(37, 99, 235, 0.08)",
+                tension: 0.3,
+                fill: true,
+                pointRadius: 2.5
+              },
+              {
+                label: "Profit ($)",
+                data: profit,
+                borderColor: "#059669",
+                backgroundColor: "transparent",
+                borderDash: [4, 4],
+                tension: 0.3,
+                pointRadius: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "top" } },
+            scales: {
+              y: { ticks: { callback: (val) => "$" + (val / 1000) + "k" } }
+            }
+          }
+        });
+      } catch (err) {
+        console.error("Error loading monthly chart:", err);
+      }
+    }
+
+    async function loadRegionChart() {
+      try {
+        const res = await fetch("/api/analytics/region");
+        const data = await res.json();
+
+        const labels = data.map(d => d.region);
+        const sales = data.map(d => d.sales);
+
+        const ctx = document.getElementById("regionChart").getContext("2d");
+        if (regionChart) regionChart.destroy();
+
+        regionChart = new Chart(ctx, {
+          type: "doughnut",
+          data: {
+            labels: labels,
+            datasets: [{
+              data: sales,
+              backgroundColor: ["#3b82f6", "#10b981", "#f59e0b", "#8b5cf6"]
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "bottom" } }
+          }
+        });
+      } catch (err) {
+        console.error("Error loading region chart:", err);
+      }
+    }
+
+    async function loadCategoryChart() {
+      try {
+        const res = await fetch("/api/analytics/category");
+        const data = await res.json();
+
+        const labels = data.map(d => d.category);
+        const sales = data.map(d => d.sales);
+        const profit = data.map(d => d.profit);
+
+        const ctx = document.getElementById("categoryChart").getContext("2d");
+        if (categoryChart) categoryChart.destroy();
+
+        categoryChart = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: labels,
+            datasets: [
+              { label: "Sales ($)", data: sales, backgroundColor: "#2563eb", borderRadius: 4 },
+              { label: "Profit ($)", data: profit, backgroundColor: "#10b981", borderRadius: 4 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { ticks: { callback: (val) => "$" + (val / 1000) + "k" } } }
+          }
+        });
+      } catch (err) {
+        console.error("Error loading category chart:", err);
+      }
+    }
+
+    async function loadComparisonChart() {
+      try {
+        const res = await fetch("/api/analytics/comparison");
+        const data = await res.json();
+
+        const labels = data.map((_, i) => `Test Month ${i + 1}`);
+        const actual = data.map(d => d.actual);
+        const predicted = data.map(d => d.predicted);
+
+        const ctx = document.getElementById("comparisonChart").getContext("2d");
+        if (comparisonChart) comparisonChart.destroy();
+
+        comparisonChart = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: labels,
+            datasets: [
+              { label: "Actual Sales", data: actual, borderColor: "#0f172a", backgroundColor: "#0f172a", pointRadius: 4, tension: 0.2 },
+              { label: "Model Forecast", data: predicted, borderColor: "#10b981", backgroundColor: "#10b981", borderDash: [5, 5], pointRadius: 4, tension: 0.2 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { ticks: { callback: (val) => "$" + (val / 1000) + "k" } } }
+          }
+        });
+      } catch (err) {
+        console.error("Error loading comparison chart:", err);
+      }
+    }
+
+    async function loadModelsLeaderboard() {
+      try {
+        const res = await fetch("/api/analytics/models");
+        const data = await res.json();
+
+        const champName = data.champion_model;
+        document.getElementById("champion-model-name").innerText = `Champion: ${champName.split(' + ')[0]}`;
+        document.getElementById("champion-badge").classList.remove("hidden");
+
+        const tbody = document.getElementById("models-table-body");
+        tbody.innerHTML = "";
+
+        data.all_models.forEach((m, idx) => {
+          const isChampion = champName.includes(m.Model);
+          const tr = document.createElement("tr");
+          tr.className = isChampion ? "bg-emerald-50/80 font-bold" : "hover:bg-slate-50";
+
+          tr.innerHTML = `
+            <td class="py-3 px-4 flex items-center gap-2">
+              ${isChampion ? '<i class="fa-solid fa-crown text-amber-500"></i>' : '<i class="fa-solid fa-microchip text-slate-400"></i>'}
+              <span>${m.Model}</span>
+              ${isChampion ? '<span class="text-[10px] bg-emerald-600 text-white font-extrabold px-2 py-0.5 rounded-full ml-1.5 uppercase tracking-wide">Champion</span>' : ''}
+            </td>
+            <td class="py-3 px-3">$${m.MAE.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
+            <td class="py-3 px-3">${m.RMSE != null ? '$' + m.RMSE.toLocaleString(undefined, {minimumFractionDigits: 2}) : '-'}</td>
+            <td class="py-3 px-3">${m.MAPE != null ? m.MAPE + '%' : '-'}</td>
+            <td class="py-3 px-3">
+              <span class="inline-block px-2 py-0.5 rounded-md font-mono font-bold ${m['R2 Score'] > 0.60 ? 'text-emerald-700 bg-emerald-100' : 'text-slate-700 bg-slate-200'}">
+                ${m['R2 Score']}
+              </span>
+            </td>
+            <td class="py-3 px-3 font-mono">${m['CV R2 Mean'] != null ? m['CV R2 Mean'] : '-'}</td>
+            <td class="py-3 px-3 font-mono font-bold text-blue-700">${m['Combined Score'] != null ? m['Combined Score'] : '-'}</td>
+            <td class="py-3 px-4 text-right">
+              ${isChampion 
+                ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-black bg-emerald-700 text-white shadow-xs">Active Champion</span>' 
+                : '<span class="text-slate-400">Benchmarked</span>'}
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        console.error("Error loading models leaderboard:", err);
+      }
+    }
+
+    async function triggerRetrain() {
+      const btn = document.getElementById("retrain-btn");
+      const icon = document.getElementById("retrain-icon");
+      
+      btn.disabled = true;
+      icon.classList.add("fa-spin");
+
+      showToast("Training machine learning models and evaluating champion...");
+
+      try {
+        const res = await fetch("/api/train", { method: "POST" });
+        const data = await res.json();
+
+        showToast(`Retraining complete! Best Model Selected: ${data.champion_model} (R² = ${data.metrics.r2})`);
+        
+        await loadModelsLeaderboard();
+        await loadComparisonChart();
+      } catch (err) {
+        showToast("Error occurred during model retraining.", true);
+      } finally {
+        btn.disabled = false;
+        icon.classList.remove("fa-spin");
+      }
+    }
+
+    // INITIAL LOAD
+    window.addEventListener("DOMContentLoaded", () => {
+      loadDailyAnalytics();
+      calculateDailyRunRate();
+      loadOverview();
+      loadModelsLeaderboard();
+    });
+  </script>
+  <script src="/static/enterprise.js"></script>
+</body>
+</html>
